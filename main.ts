@@ -2,15 +2,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // One Line: The Funniest Excuse for Being Late — make.fun micro entry.
-// One mechanism only: rehearsing the excuse is what made the speaker
-// late, and the rehearsal audience pays for it at the end.
+// One mechanism only: a reversed-over briefcase scatters the contracts,
+// and the count comes up exactly one short.
 
 const SETUP =
-  "Sorry I'm 52 minutes late: I spent 51 in the car park rehearsing this excuse on Priya from Accounts, who made me restart 14 times";
+  "Sorry I'm 52 minutes late: Priya from Accounts reversed over my briefcase at 8:51 and 214 contracts blew across the car park";
 
-// The twist lands last, with no coda after it: Priya, the rehearsal
-// audience, is now late for the same meeting.
-const PUNCH = ", so now she's late for the same meeting.";
+// The twist lands last, with no coda after it: 213 caught, and Priya
+// is still out there chasing the final contract.
+const PUNCH = " — we caught 213, she's still chasing the last one.";
 
 function buildLine(): string {
   return SETUP + PUNCH;
@@ -27,8 +27,17 @@ function assertGate(line: string): void {
   }
 }
 
-assertGate(LINE);
+const OUTPUT_FILE = "entry.txt";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
+function writeEntry(line: string): void {
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, OUTPUT_FILE), line + "\n", "utf8");
+}
+
+function main(): void {
+  assertGate(LINE);
+  writeEntry(LINE);
+}
+
+main();
